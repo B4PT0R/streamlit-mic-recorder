@@ -74,14 +74,17 @@ class MicRecorder extends StreamlitComponentBase<State> {
             primaryColor: 'red',
             textColor: 'white'
         };
+        const customCSS = this.props.args["custom_css"] ?? '';
         return (
             <div className="App">
+                <style>{customCSS}</style>
                 <button 
                     className="myButton" 
                     style={this.buttonStyle(Theme)} 
                     onClick={this.onClick}
                     onMouseEnter={this.handleMouseEnter}
                     onMouseLeave={this.handleMouseLeave}
+                    data-recording={this.state.recording}
                 >
                     {this.buttonPrompt()}
                 </button>
